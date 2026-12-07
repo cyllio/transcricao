@@ -1,3 +1,4 @@
+# Modified by cyllio: exclude local recordings, transcripts, runtime assets and credentials.
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -44,6 +45,8 @@ htmlcov/
 .coverage
 .coverage.*
 .cache
+transcricoes/
+gravacoes/
 nosetests.xml
 coverage.xml
 *.cover
@@ -137,3 +140,20 @@ macos/*
 
 # Local benchmark reports and exploratory figures
 /benchmarks/runs/
+
+# Local extension artifacts: never publish personal audio or model downloads.
+*.gguf
+*.safetensors
+*.pcm
+*.m4a
+*.webm
+*.aac
+*.ogg
+*.flac
+*.log
+.env.*
+!.env.example
+!.env.sample
+.secrets/
+*.pem
+*.key

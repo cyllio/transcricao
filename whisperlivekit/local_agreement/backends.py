@@ -1,6 +1,8 @@
+# Modified by cyllio: optional WLK_COMPUTE_TYPE and WLK_BEAM_SIZE overrides for local CPU streaming.
 import io
 import logging
 import math
+import os
 import sys
 from typing import List
 
@@ -115,7 +117,7 @@ class FasterWhisperASR(ASRBase):
         else:
             raise ValueError("Either model_size or model_dir must be set")
         device = "auto" # Allow CTranslate2 to decide available device
-        compute_type = "auto" # Allow CTranslate2 to decide faster compute type
+        compute_type = os.environ.get("WLK_COMPUTE_TYPE", "auto")
 
 
         model = WhisperModel(
@@ -131,7 +133,7 @@ class FasterWhisperASR(ASRBase):
             audio,
             language=self.original_language,
             initial_prompt=init_prompt,
-            beam_size=5,
+            beam_size=int(os.environ.get("WLK_BEAM_SIZE", "5")),
             word_timestamps=True,
             condition_on_previous_text=True,
             **self.transcribe_kargs,

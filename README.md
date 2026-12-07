@@ -1,3 +1,81 @@
+# Transcrição local
+
+Gravação contínua, transcrição em português e revisão local do texto, com preservação do áudio original.
+
+## Créditos e origem
+
+Este projeto é um **fork independente de [WhisperLiveKit](https://github.com/QuentinFuxa/WhisperLiveKit)**, criado por **Quentin Fuxa e os contribuidores do projeto original**. A base foi clonada do commit `4ee9862`; seu histórico Git, os avisos de autoria e a licença foram preservados.
+
+O WhisperLiveKit fornece a base de transcrição e streaming. Este fork, mantido por [cyllio](https://github.com/cyllio), acrescenta o gravador persistente, a transcrição posterior e a revisão local. Não é uma distribuição oficial nem indica endosso dos autores originais.
+
+O código é distribuído sob a [Apache License 2.0](LICENSE). Consulte também [NOTICE](NOTICE) e [avisos de terceiros](THIRD_PARTY_NOTICES.md). As modificações nos arquivos herdados estão identificadas; o conteúdo do README original foi mantido abaixo para referência.
+
+## O que foi acrescentado
+
+- Captura do microfone com salvamento de blocos PCM no navegador antes do upload.
+- Reenvio idempotente, confirmação de persistência e detecção de blocos ausentes.
+- Recuperação de gravações interrompidas e montagem de um WAV completo, incluindo o último bloco parcial.
+- Transcrição posterior com Faster Whisper, em português, sem exigir processamento em tempo real.
+- Modelo `small` como padrão e campo opcional de assunto/vocabulário para reconhecimento.
+- Revisão local com Qwen2.5-3B-Instruct quantizado e llama.cpp, executada depois da transcrição.
+- Glossário de grafias confirmadas, comparação original/revisado e verificações contra alteração de números, negações e reescritas extensas.
+- Exportação de áudio, transcrição e revisão, mantendo o áudio e o texto original separados.
+- Scripts PowerShell, testes de integração e plano de evolução para Android e iPhone.
+
+Os ajustes herdados em `whisperlivekit/local_agreement/backends.py` permitem configurar `WLK_COMPUTE_TYPE` e `WLK_BEAM_SIZE` no modo de streaming. O gravador posterior usa `local_recorder.py` e não depende da fila de streaming.
+
+## Estado atual
+
+O fluxo de microfone, salvamento, transcrição e revisão local foi validado em Windows, Python 3.13, CPU Intel i5 e aproximadamente 8 GB de RAM. A revisão pode levar minutos e pode errar; confira passagens duvidosas no áudio.
+
+Os aplicativos Android/iOS e a captura de áudio de outros aplicativos **ainda são planejamento**. Não há deploy público de serviço. A API local escuta somente `127.0.0.1` e não deve ser exposta sem implementar autenticação e HTTPS.
+
+## Executar no Windows
+
+Requisitos: Git, Python 3.11 a 3.13 de 64 bits e espaço para os modelos e gravações.
+
+```powershell
+git clone --recurse-submodules https://github.com/cyllio/transcricao.git
+cd transcricao
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -e .
+powershell -ExecutionPolicy Bypass -File .\iniciar-gravador.ps1
+```
+
+Abra **http://localhost:8001**. Selecione o microfone, inicie a gravação e use **Parar e salvar** ao terminar. A transcrição automática só começa após confirmar os blocos. Depois, use **Revisar texto neste notebook** para gerar a versão revisada.
+
+Os modelos ASR são obtidos separadamente na primeira utilização, salvo se já estiverem no cache. A revisão exige preparar também o executável local do llama.cpp e o GGUF conforme o [guia de revisão e arquitetura](docs/pos-processamento-mobile.md). Nenhum peso de modelo ou runtime binário está incluído neste repositório.
+
+O script `iniciar-transcricao.ps1` mantém disponível o experimento anterior de prévia ao vivo em http://localhost:8000; ele não é necessário para o gravador com transcrição posterior.
+
+## Documentação e testes
+
+- [Uso do gravador e recuperação](docs/gravacao-local.md)
+- [Revisão local e plano para Android/iPhone](docs/pos-processamento-mobile.md)
+- [Contribuição e validação do projeto original](CONTRIBUTING.md)
+
+Testes conservadores, sem baixar o modelo de revisão:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_local_review -v
+```
+
+Os testes `tests/test_local_recorder.py` e `tests/test_review_real.py` exigem uma instância **isolada** e as variáveis descritas em seus arquivos. Eles validam gravação, áudio real, revisão e preservação dos originais. Não os aponte para o diretório de gravações pessoais. Dez testes passaram no ambiente local; isso não equivale à validação em aparelhos móveis.
+
+## Dados locais e licenças dos modelos
+
+As pastas `.venv/`, `.cache/`, `gravacoes/` e `transcricoes/` não são versionadas. Gravações, textos pessoais, credenciais, downloads de modelos e logs locais não fazem parte da distribuição. Faça backups dos seus próprios arquivos separadamente.
+
+A licença Apache do código **não relicencia os modelos**. Em particular, o modelo de revisão [Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) é identificado pelo fornecedor com licença **Qwen Research**. Consulte os termos do fornecedor antes de redistribuir pesos ou adotar o modelo em uso comercial. O executável llama.cpp e os demais componentes externos mantêm suas próprias licenças.
+
+---
+
+## README original do WhisperLiveKit
+
+O conteúdo abaixo é a documentação do projeto de origem, preservada para créditos e referência. Os comandos e recursos dessa seção descrevem o WhisperLiveKit; para o gravador deste fork, siga as instruções acima.
+
 <p align="center">
   <img width="330" alt="wlk" src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/wlk.png" />
 </p>

@@ -1,3 +1,4 @@
+# Modified by cyllio: prevent local recordings and credentials from entering build contexts.
 .git
 .github
 .venv
@@ -12,3 +13,11 @@ __pycache__
 dist
 build
 *.c
+
+gravacoes
+transcricoes
+.env
+.env.*
+*.gguf
+*.pem
+*.key

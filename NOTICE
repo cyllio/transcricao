@@ -1,0 +1,17 @@
+Transcricao local
+
+This distribution includes code derived from WhisperLiveKit.
+Original project: https://github.com/QuentinFuxa/WhisperLiveKit
+Original authors: Quentin Fuxa and the WhisperLiveKit contributors.
+Original source snapshot: 4ee9862.
+
+The original Apache License, Version 2.0, is retained in LICENSE.
+Existing attribution, copyright and third-party license notices are retained.
+
+Local extensions and modifications maintained by cyllio (2026): durable audio
+recording and recovery, offline transcription, local transcript review,
+Windows launch scripts, tests, documentation, and CPU streaming overrides.
+
+This independent fork is not endorsed by the original authors.
+Model weights and downloaded runtime binaries are not distributed here;
+they remain subject to their respective licenses.

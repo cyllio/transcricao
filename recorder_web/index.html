@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravador de conversas</title>
+<link rel="icon" href="data:,">
+<style>
+:root{font:16px system-ui;color:#182b39;background:#f2f5f7}body{max-width:850px;margin:40px auto;padding:0 22px}h1{font-size:2rem}p{line-height:1.6}.card{background:white;padding:24px;border:1px solid #d9e1e7;border-radius:14px;margin:20px 0}button,a.action{font:inherit;border:0;border-radius:8px;padding:12px 18px;background:#176752;color:white;cursor:pointer;display:inline-block;text-decoration:none;margin:6px 6px 6px 0}button:disabled{opacity:.45;cursor:default}button.secondary,a.secondary{background:#e7eef2;color:#182b39}#stop{background:#aa3434}textarea{font:inherit;box-sizing:border-box;width:100%;padding:10px;border:1px solid #bdccd6;border-radius:8px}select{font:inherit;padding:10px;max-width:100%;margin:6px 0}label{display:block;margin-top:12px}#status{font-weight:600}#timer{font-size:2.2rem;font-variant-numeric:tabular-nums}#storage{color:#476273}.recording{border-color:#aa3434}pre{white-space:pre-wrap;line-height:1.6}small{line-height:1.6;display:block;color:#476273}audio{width:100%}.error{color:#a22}h2{font-size:1.2rem}#meter{width:100%;height:10px} .links{margin-top:12px}
+</style>
+<h1>Gravador de conversas</h1>
+<p>Grave primeiro. Transcreva com calma depois. O áudio fica salvo neste notebook, separado do processamento da transcrição.</p>
+<section class="card" id="captureCard">
+  <label for="microphone">Microfone</label><select id="microphone"><option value="">Padrão do notebook</option></select>
+  <button class="secondary" id="devices">Atualizar microfones</button>
+  <p id="timer">00:00</p><meter id="meter" min="0" max="1" value="0" aria-label="Nível do microfone"></meter>
+  <p id="status" role="status" aria-live="polite">Pronto para gravar.</p><p id="storage"></p>
+  <button id="start">Iniciar gravação</button><button id="stop" disabled>Parar e salvar</button>
+  <label><input type="checkbox" id="autoTranscribe" checked> Transcrever ao terminar de salvar</label>
+  <label for="model">Modelo para a transcrição final</label>
+  <select id="model"><option value="small">Small — mais preciso; transcrição após a gravação</option><option value="base">Base — mais rápido, com menor precisão</option><option value="tiny">Tiny — rápido, com mais erros</option></select>
+  <label for="vocabulary">Assunto e vocabulário da conversa (opcional)</label>
+  <textarea id="vocabulary" rows="3" maxlength="1500" placeholder="Ex.: mercado musical; single, singles, CD, views; nomes de pessoas e empresas."></textarea>
+  <small>As dicas orientam o reconhecimento, mas não garantem a grafia. O áudio original permanece salvo para conferência.</small>
+  <small>O áudio é salvo a cada segundo. Mantenha esta aba aberta e o notebook acordado durante a conversa. Em um encerramento abrupto, o último bloco ainda não salvo pode ser perdido. O navegador guarda blocos pendentes para reenvio.</small>
+</section>
+<section id="recovery" class="card" hidden><h2>Gravações para recuperar</h2><div id="pending"></div></section>
+<section class="card"><h2>Revisão local do texto</h2>
+<p>Depois da transcrição, use “Revisar texto neste notebook” no histórico. A revisão corrige pontuação e pequenos erros gramaticais, mantendo o original separado. Pode levar alguns minutos.</p>
+<label for="names">Nomes e grafias confirmadas (opcional, uma por linha)</label>
+<textarea id="names" rows="3" placeholder="Freudi =&gt; Freud&#10;Whisper Live Kit =&gt; WhisperLiveKit"></textarea>
+<small>Informe correspondências apenas quando souber a grafia correta. Nomes duvidosos devem ser conferidos no áudio. A revisão roda localmente, sem enviar o texto para uma API externa.</small></section>
+<section><h2>Áudios e transcrições salvos</h2><p>Baixe o WAV para guardar a fonte ou transcreva novamente com outro modelo.</p><div id="recordings"></div></section>
+<script src="/static/app.js"></script>
+</html>
