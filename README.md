@@ -52,6 +52,7 @@ O script `iniciar-transcricao.ps1` mantém disponível o experimento anterior de
 
 ## Documentação e testes
 
+- [Estado atual e instruções para retomar o trabalho](CONTINUIDADE.md)
 - [Uso do gravador e recuperação](docs/gravacao-local.md)
 - [Revisão local e plano para Android/iPhone](docs/pos-processamento-mobile.md)
 - [Contribuição e validação do projeto original](CONTRIBUTING.md)
