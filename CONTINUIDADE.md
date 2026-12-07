@@ -174,3 +174,11 @@ As referências oficiais e os detalhes estão em `docs/pos-processamento-mobile.
 5. Preparar API privada com autenticação/HTTPS e provar captura nativa em ambos os sistemas móveis antes de prometer um deploy completo.
 
 Ao continuar: ler este arquivo e os dois guias em `docs/`, verificar `git status` e serviços ativos, preservar gravações existentes e manter áudio/texto fora do Git público.
+
+## Regra obrigatória de privacidade para qualquer retomada
+
+Por instrução expressa do usuário, nunca versionar ou enviar ao GitHub credenciais, senhas, chaves, tokens ou outros dados sensíveis. Isso inclui todos os áudios das conversas de teste, seus trechos, transcrições, revisões e metadados pessoais, mesmo quando usados para depuração ou testes. Usar somente dados sintéticos ou fixtures públicas autorizadas nos testes versionados.
+
+Antes de cada commit/push, revisar todos os arquivos preparados e procurar segredos e dados pessoais, inclusive em documentação, exemplos e logs. O `.gitignore` é uma proteção auxiliar: não detecta segredos dentro de código e não remove arquivos já rastreados. Não usar `git add -f` para contornar essas exclusões. Se houver suspeita de exposição, interromper a publicação e avisar o usuário; apagar no último commit não apaga o histórico e credenciais expostas precisam ser revogadas.
+
+Na conferência de 7 de dezembro de 2026, os commits deste fork posteriores à base foram inspecionados por caminhos de captura e padrões comuns de tokens/chaves, sem achados. Isso não constitui auditoria completa do histórico herdado do projeto original. Os dois FLAC já rastreados em `tests/fixtures/sortformer_2spk/` são fixtures públicas herdadas de LibriSpeech, com licença e atribuição próprias; não são gravações das conversas do usuário.
